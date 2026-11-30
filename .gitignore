@@ -1,0 +1,24 @@
+# Dependencies (rebuilt with npm install)
+node_modules/
+
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test and build output
+coverage/
+dist/
+build/
+
+# OS junk files
+.DS_Store
+Thumbs.db
+
+# Editor settings
+.vscode/

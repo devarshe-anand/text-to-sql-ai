@@ -1,0 +1,23 @@
+{
+  "name": "text-to-sql-ai",
+  "version": "1.0.0",
+  "description": "Backend API that converts natural-language questions into SQL using an LLM",
+  "keywords": [
+    "text-to-sql",
+    "llm",
+    "express",
+    "postgresql",
+    "openai"
+  ],
+  "license": "MIT",
+  "author": "Devarshe Anand",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  }
+}
