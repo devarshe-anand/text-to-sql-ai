@@ -1,20 +1,12 @@
-import express, { json } from 'express';
-import { requestLogger } from './middleware/requestLogger.js'
+import express from 'express';
+import { requestLogger } from './middleware/requestLogger.js';
+import routes from './routes/index.js';
 
 const app = express();
 
 app.use(requestLogger);
 app.use(express.json());
 
-
-app.get('/health',(req, res)=>{
-    res.status(200).json({
-        status: "ok",
-        uptime: process.uptime(),
-        timestamp: new Date().toISOString(),
-    });
-})
-
-
+app.use(routes);
 
 export default app;
