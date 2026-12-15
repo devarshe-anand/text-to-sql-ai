@@ -9,15 +9,29 @@
     "postgresql",
     "openai"
   ],
+  "homepage": "https://github.com/devarshe-anand/text-to-sql-ai#readme",
+  "bugs": {
+    "url": "https://github.com/devarshe-anand/text-to-sql-ai/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/devarshe-anand/text-to-sql-ai.git"
+  },
   "license": "MIT",
   "author": "Devarshe Anand",
   "type": "module",
-  "main": "src/app.js",
+  "main": "src/server.js",
+  "directories": {
+    "test": "tests"
+  },
   "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
     "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
   }
 }
