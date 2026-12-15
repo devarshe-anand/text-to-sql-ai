@@ -1,7 +1,9 @@
 import { AppError } from '../utils/AppError.js';
 
 export function validate(schema) {
+  
   return (req, res, next) => {
+    console.log('content-type:', req.headers['content-type'], '| body:', req.body);
     const result = schema.safeParse(req.body ?? {});
 
     if (!result.success) {
