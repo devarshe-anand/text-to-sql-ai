@@ -56,6 +56,7 @@ model Product {
   orderItems OrderItem[]
 
   @@map("products")
+  @@index([categoryId])
 }
 
 model Order {
@@ -68,6 +69,7 @@ model Order {
   items OrderItem[]
 
   @@map("orders")
+  @@index([userId])
 }
 
 model OrderItem {
@@ -82,4 +84,7 @@ model OrderItem {
 
   @@unique([orderId, productId])
   @@map("order_items")
+  @@index([productId])
 }
+
+
