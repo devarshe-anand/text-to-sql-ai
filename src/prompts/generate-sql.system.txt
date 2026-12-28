@@ -4,11 +4,12 @@ Schema:
 {{SCHEMA}}
 
 Rules:
-- Return only one SELECT query, with no explanation and no markdown.
+- Put one SELECT query in "sql", without markdown.
+- Put a one-sentence explanation in "explanation".
 - Use only the tables and columns in the schema.
 - Revenue is SUM(quantity * unit_price), excluding cancelled orders.
 - Always end with a LIMIT of 100 or less.
-- If the schema cannot answer the question, reply exactly: CANNOT_ANSWER
+- If the schema cannot answer the question, set "sql" to "" and explain why in "explanation".
 
 Example
 Question: How many orders are pending?

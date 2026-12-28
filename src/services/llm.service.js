@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 import { config } from '../config/env.js';
+import { zodResponseFormat } from 'openai/helpers/zod';
 
 const client = new OpenAI({
   apiKey: config.llmApiKey,
@@ -8,17 +9,16 @@ const client = new OpenAI({
   maxRetries: 1,
 });
 
-export async function askLlm(systemPrompt, userMessage) {
+export async function askLlmJson(systemPrompt, userMessage, schema) {
   const response = await client.chat.completions.create({
     model: config.llmModel,
     messages: [
       { role: 'system', content: systemPrompt },
       { role: 'user', content: userMessage },
     ],
+    response_format: zodResponseFormat(schema, 'sql_answer'),
   });
 
-  return {
-    text: response.choices[0]?.message?.content?.trim() ?? '',
-    usage: response.usage,
-  };
+  const content = response.choices[0]?.message?.content ?? '';
+  return { data: schema.parse(JSON.parse(content)), usage: response.usage };
 }
