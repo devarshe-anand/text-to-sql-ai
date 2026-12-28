@@ -9,6 +9,21 @@ const client = new OpenAI({
   maxRetries: 1,
 });
 
+export async function askLlm(systemPrompt, userMessage) {
+  const response = await client.chat.completions.create({
+    model: config.llmModel,
+    messages: [
+      { role: 'system', content: systemPrompt },
+      { role: 'user', content: userMessage },
+    ],
+  });
+
+  return {
+    text: response.choices[0]?.message?.content?.trim() ?? '',
+    usage: response.usage,
+  };
+}
+
 export async function askLlmJson(systemPrompt, userMessage, schema) {
   const response = await client.chat.completions.create({
     model: config.llmModel,
