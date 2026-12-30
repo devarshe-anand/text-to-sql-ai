@@ -24,13 +24,6 @@ async function createCompletion(systemPrompt, userMessage, options = {}) {
   return response;
 }
 
-export async function askLlm(systemPrompt, userMessage) {
-  const response = await createCompletion(systemPrompt, userMessage);
-  return {
-    text: response.choices[0]?.message?.content?.trim() ?? '',
-    usage: response.usage,
-  };
-}
 
 export async function askLlmJson(systemPrompt, userMessage, schema) {
   const response = await createCompletion(systemPrompt, userMessage, {
